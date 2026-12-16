@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amar's Heart ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff5ca8;
+    --purple: #b66cff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #10051d;
+    transition: background 1.2s ease;
+}
+
+/* DIFFERENT BACKGROUNDS FOR DIFFERENT PAGES */
+
+body.theme1 { background: linear-gradient(135deg,#10051d,#351044,#160923); }
+body.theme2 { background: linear-gradient(135deg,#16082d,#581b68,#230d48); }
+body.theme3 { background: linear-gradient(135deg,#080f27,#192d55,#351c48); }
+body.theme4 { background: linear-gradient(135deg,#20051b,#610d3c,#170b27); }
+body.theme5 { background: linear-gradient(135deg,#24102e,#8d285d,#30113f); }
+body.theme6 { background: linear-gradient(135deg,#180b28,#51204e,#160d29); }
+body.theme7 { background: linear-gradient(135deg,#090b28,#31205b,#691d52); }
+
+/* ANIMATED BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .35;
+    animation: blobMove 12s infinite alternate ease-in-out;
+}
+
+.blob.one {
+    background: #ff1688;
+    top: -100px;
+    left: -100px;
+}
+
+.blob.two {
+    background: #773cff;
+    right: -100px;
+    bottom: -100px;
+    animation-delay: -5s;
+}
+
+.blob.three {
+    background: #ff75bb;
+    left: 40%;
+    top: 45%;
+    width: 200px;
+    height: 200px;
+    animation-delay: -8s;
+}
+
+@keyframes blobMove {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(100px,80px) scale(1.4); }
+}
+
+/* STARS */
+
+.star {
+    position: fixed;
+    color: white;
+    pointer-events: none;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .1; transform: scale(.6); }
+    to { opacity: .9; transform: scale(1.3); }
+}
+
+/* SCREENS */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    position: relative;
+    z-index: 2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.screen.active {
+    display: flex;
+    animation: pageEnter .9s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* TEXT */
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: #ff9acb;
+    text-shadow: 0 0 20px #ff1688, 0 0 50px #ff168877;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(1.4rem,5vw,2.3rem);
+    margin: 15px 0;
+}
+
+p {
+    max-width: 600px;
+    line-height: 1.9;
+    color: #f4ddec;
+    font-size: 1rem;
+}
+
+.heart {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.3s infinite;
+    filter: drop-shadow(0 0 20px #ff258b);
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* BUTTONS */
+
+button {
+    font-family: inherit;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.next-btn {
+    color: white;
+    background: linear-gradient(45deg,#ff1688,#ff80bd);
+    box-shadow: 0 0 25px #ff168866;
+    margin-top: 30px;
+}
+
+.next-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 0 40px #ff1688;
+}
+
+/* PHOTO FRAME */
+
+.photo-frame {
+    padding: 9px;
+    background: linear-gradient(135deg,#ff77b9,#b56aff,#ff77b9);
+    border-radius: 28px;
+    box-shadow: 0 0 40px #ff168855;
+    margin: 25px 0;
+    animation: photoFloat 4s infinite ease-in-out;
+}
+
+.photo {
+    width: min(82vw,370px);
+    height: 430px;
+    object-fit: cover;
+    border-radius: 21px;
+    display: block;
+}
+
+@keyframes photoFloat {
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* PROPOSAL */
+
+.proposal-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 35px;
+    min-height: 90px;
+    width: 100%;
+}
+
+#yesBtn {
+    color: white;
+    background: linear-gradient(45deg,#ff087e,#ff73af);
+    box-shadow: 0 0 30px #ff1688;
+    font-size: 1.25rem;
+    padding: 17px 45px;
+}
+
+#yesBtn:hover {
+    transform: scale(1.15);
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.small {
+    font-size: .85rem;
+    opacity: .7;
+    margin-top: 20px;
+}
+
+/* LOVE LETTER */
+
+.love-card {
+    width: min(90vw,650px);
+    padding: 35px 28px;
+    border: 1px solid #ff82bc88;
+    background: #ffffff0d;
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    box-shadow: 0 0 40px #ff168822;
+    animation: cardFloat 4s infinite ease-in-out;
+}
+
+@keyframes cardFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* MEMORIES */
+
+.memory-img {
+    width: min(82vw,390px);
+    height: 440px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 4px solid #ff70b4;
+    box-shadow: 0 0 35px #ff168877;
+    margin: 25px 0;
+    transition: .5s;
+}
+
+.memory-img.changing {
+    animation: memoryEnter .7s ease;
+}
+
+@keyframes memoryEnter {
+    from { opacity: 0; transform: scale(.85) rotate(-3deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.memory-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.counter {
+    color: #ff9acb;
+    margin: 10px 0;
+}
+
+/* FLOATING PARTICLES */
+
+.particle {
+    position: fixed;
+    bottom: -50px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .8; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CELEBRATION */
+
+#celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@media(max-width:500px) {
+    .photo,.memory-img {
+        height: 380px;
+    }
+
+    .proposal-buttons {
+        gap: 15px;
+    }
+
+    .love-card {
+        padding: 25px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+</div>
+
+<div id="celebration"></div>
+
+<!-- PAGE 1: INTRO -->
+
+<section class="screen active" id="screen1">
+    <div class="heart">💗</div>
+
+    <h1>Hello Minnu!</h1>
+
+    <p>Hey beautiful girl... I created something special just for you. 🥹</p>
+
+    <p>Don't be honry after seeing this</p>
+
+    <button class="next-btn" onclick="goTo(2)">
+        Open your surprise 💌
+    </button>
+</section>
+
+
+<!-- PAGE 2: WELCOME -->
+
+<section class="screen" id="screen2">
+    <div class="heart">🫶</div>
+
+    <h1>Opooo! ❤️</h1>
+
+    <h2>Welcome to Amar's Heart</h2>
+
+    <p>
+        Warning! ⚠️
+        <br>
+        This place contains unlimited love,
+        random fights, silly moments and one boy who is
+        completely obsessed with you.
+    </p>
+
+    <button class="next-btn" onclick="goTo(3)">
+        Enter my heart 💕
+    </button>
+</section>
+
+
+<!-- PAGE 3: OUR PHOTO -->
+
+<section class="screen" id="screen3">
+    <h1>Just Us ❤️</h1>
+
+    <div class="photo-frame">
+        <img class="photo"
+        src="https://ibb.co/1JXQhXdq"
+        alt="Amar and Minnu together">
+    </div>
+
+    <h2>My favourite people. Wait... just us. 🥹</h2>
+
+    <p>
+        If I could choose one person to annoy for the rest
+        of my life, it would always be you.❤️
+    </p>
+
+    <button class="next-btn" onclick="goTo(4)">
+        One important question... 💍
+    </button>
+</section>
+
+
+<!-- PAGE 4: PROPOSAL -->
+
+<section class="screen" id="screen4">
+    <div class="heart">💍</div>
+
+    <h1>My Minnu...</h1>
+
+    <h2>Will you marry me Minnu? 🥺</h2>
+
+    <p>
+        I have a lifetime of love, care, and horniness
+        waiting just for you.
+    </p>
+
+    <div class="proposal-buttons">
+        <button id="yesBtn" onclick="sayYes()">
+            YES! ❤️
+        </button>
+
+        <button id="noBtn">
+            NO 🙄
+        </button>
+    </div>
+
+    <p class="small">
+        Hint: The NO button has commitment issues. 
+    </p>
+</section>
+
+
+<!-- PAGE 5: YES -->
+
+<section class="screen" id="screen5">
+    <div class="heart">😭❤️</div>
+
+    <h1>I KNEW IT!!!</h1>
+
+    <h2>You said YES! 🥹</h2>
+
+    <p>
+        Congratulations Minnu!
+        <br><br>
+        You are officially stuck with Amar.
+        <br>
+        Now you got trapped.
+        <br>
+        Please don't leave me.
+    </p>
+
+    <button class="next-btn" onclick="goTo(6)">
+        Now read something from my heart 💌
+    </button>
+</section>
+
+
+<!-- PAGE 6: LOVE LETTER -->
+
+<section class="screen" id="screen6">
+    <div class="heart">💌</div>
+
+    <h1>Dear Minnu...</h1>
+
+    <div class="love-card">
+        <p>
+            My love, ❤️
+            <br><br>
+
+            Sometimes I wonder how I got so lucky to have
+            someone like you in my life.
+            <br><br>
+
+            I don't know what the future has planned for us,
+            but I know I want you in every version of it.
+            <br><br>
+
+            I want to be the person who makes you laugh
+            when you're sad, listens when you have a thousand
+            things to say, annoys you for absolutely no reason
+            and holds your hand through every adventure.
+            <br><br>
+
+            I don't promise a perfect life.
+            But I promise to keep choosing you,
+            understanding you, growing with you and
+            loving you even on the difficult days.
+            <br><br>
+
+            I want us to travel together, explore beautiful
+            places, build our little world and collect
+            a million memories.
+            <br><br>
+            You're my favourite person Vaave.
+            <br><br>
+
+            And if I had to start my story all over again,
+            I would still want to find you.
+            <br><br>
+
+            Forever yours,
+            <br>
+            <strong>Amar ❤️</strong>
+        </p>
+    </div>
+
+    <button class="next-btn" onclick="goTo(7)">
+        Our beautiful memories 📸
+    </button>
+</section>
+
+
+<!-- PAGE 7: MEMORY GALLERY -->
+
+<section class="screen" id="screen7">
+
+    <div class="heart">📸</div>
+
+    <h1>Our Little World</h1>
+
+    <p>Every picture has a story. And every story has you in it. ❤️</p>
+
+    <img class="memory-img"
+    id="memoryImage"
+    src=""
+    alt="Our beautiful memory">
+
+    <h2 id="memoryTitle"></h2>
+
+    <p id="memoryCaption"></p>
+
+    <p class="counter" id="memoryCounter"></p>
+
+    <div class="memory-controls">
+
+        <button class="next-btn" onclick="previousMemory()">
+            ⬅ Previous
+        </button>
+
+        <button class="next-btn" onclick="nextMemory()">
+            Next ➡
+        </button>
+
+    </div>
+
+    <p class="small">
+        This is just the beginning of our forever. ❤️
+    </p>
+
+</section>
+
+
+<script>
+
+/* BACKGROUND THEMES */
+
+const themes = [
+    "theme1",
+    "theme2",
+    "theme3",
+    "theme4",
+    "theme5",
+    "theme6",
+    "theme7"
+];
+
+function goTo(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+        .classList.add("active");
+
+    document.body.className = themes[number - 1];
+
+    if (number === 7) {
+        showMemory();
+    }
+
+    if (number === 5) {
+        createCelebration();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* RUNAWAY NO BUTTON */
+
+const noBtn = document.getElementById("noBtn");
+
+function escapeButton() {
+
+    const padding = 20;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left =
+        Math.max(padding, Math.random() * maxX) + "px";
+
+    noBtn.style.top =
+        Math.max(padding, Math.random() * maxY) + "px";
+}
+
+noBtn.addEventListener("mouseenter", escapeButton);
+
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    escapeButton();
+});
+
+noBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    escapeButton();
+});
+
+
+/* YES BUTTON */
+
+function sayYes() {
+
+    noBtn.style.display = "none";
+
+    goTo(5);
+
+}
+
+
+/* YOUR FOUR MEMORIES */
+
+const memories = [
+
+    {
+        image: "https://ibb.co/F4b1X8wf",
+        title: "My Favourite Person ❤️",
+        caption: "One picture, a million feelings."
+    },
+
+    {
+        image: "https://ibb.co/LdDXQtRH",
+        title: "My Happy Place 🥹",
+        caption: "Everything feels better when you're around."
+    },
+
+    {
+        image: "https://ibb.co/Y4bRFSnz",
+        title: "Our Beautiful Moments 💗",
+        caption: "A memory I want to keep forever."
+    },
+
+
+];
+
+let currentMemory = 0;
+
+function showMemory() {
+
+    const memory = memories[currentMemory];
+
+    const image = document.getElementById("memoryImage");
+
+    image.classList.remove("changing");
+
+    image.src = memory.image;
+
+    document.getElementById("memoryTitle").innerText =
+        memory.title;
+
+    document.getElementById("memoryCaption").innerText =
+        memory.caption;
+
+    document.getElementById("memoryCounter").innerText =
+        `❤️ Memory ${currentMemory + 1} of ${memories.length}`;
+
+    void image.offsetWidth;
+
+    image.classList.add("changing");
+}
+
+function nextMemory() {
+
+    currentMemory = (currentMemory + 1) % memories.length;
+
+    showMemory();
+}
+
+function previousMemory() {
+
+    currentMemory =
+        (currentMemory - 1 + memories.length) % memories.length;
+
+    showMemory();
+}
+
+
+/* FLOATING HEARTS AND SPARKLES */
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    const emojis = [
+        "❤️", "💕", "💗", "💖",
+        "✨", "🦋", "🌸", "💘"
+    ];
+
+    particle.innerText =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    const duration = 5 + Math.random() * 5;
+
+    particle.style.animationDuration = duration + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, duration * 1000);
+}
+
+setInterval(createParticle, 350);
+
+
+/* BACKGROUND STARS */
+
+function createStars() {
+
+    for (let i = 0; i < 35; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+        star.innerText = "✦";
+
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+
+        star.style.fontSize =
+            (8 + Math.random() * 12) + "px";
+
+        star.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        document.body.appendChild(star);
+    }
+}
+
+createStars();
+
+
+/* YES CELEBRATION */
+
+function createCelebration() {
+
+    for (let i = 0; i < 60; i++) {
+
+        setTimeout(createParticle, i * 70);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
